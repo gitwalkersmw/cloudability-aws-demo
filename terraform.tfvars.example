@@ -1,0 +1,105 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Terraform Variables Example
+# Copy this file to terraform.tfvars and update with your values
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── General Configuration ─────────────────────────────────────────────────────
+
+aws_region  = "us-east-1"
+environment = "development"
+app_name    = "nodejs-app"
+
+# Optional: For cost tracking and Cloudability integration
+cost_center = "engineering"
+owner       = "devops-team"
+
+# ── Network Configuration ─────────────────────────────────────────────────────
+
+# Default VPC and subnet configuration is suitable for most use cases
+# Uncomment and modify if you need custom CIDR blocks
+
+# vpc_cidr                = "10.0.0.0/16"
+# availability_zones      = ["us-east-1a", "us-east-1b"]
+# public_subnet_cidrs     = ["10.0.1.0/24", "10.0.2.0/24"]
+# private_subnet_cidrs    = ["10.0.11.0/24", "10.0.12.0/24"]
+# database_subnet_cidrs   = ["10.0.21.0/24", "10.0.22.0/24"]
+
+# ── EC2 Configuration ─────────────────────────────────────────────────────────
+
+# Instance type (t3.micro is free tier eligible)
+ec2_instance_type = "t3.micro"
+
+# Optional: EC2 key pair for SSH access (leave empty to disable SSH)
+# ec2_key_name = "my-key-pair"
+
+# Auto Scaling configuration
+asg_min_size         = 1
+asg_max_size         = 3
+asg_desired_capacity = 2
+
+# Application port (Node.js default)
+app_port = 3000
+
+# ── RDS Configuration ─────────────────────────────────────────────────────────
+
+# Instance class (db.t3.micro is free tier eligible)
+db_instance_class = "db.t3.micro"
+
+# Database credentials (CHANGE THESE!)
+db_name     = "appdb"
+db_username = "admin"
+db_password = "ChangeMe123!SecurePassword"  # Use a strong password!
+
+# Storage configuration
+db_allocated_storage = 20
+
+# Backup retention (3 days minimum for development)
+db_backup_retention_period = 3
+
+# Multi-AZ deployment (false for development to save costs)
+db_multi_az = false
+
+# ── Application Configuration ─────────────────────────────────────────────────
+
+# Node.js version to install
+nodejs_version = "18"
+
+# Optional: Git repository URL for your application
+# app_repository_url = "https://github.com/your-org/your-app.git"
+
+# ── Monitoring Configuration ──────────────────────────────────────────────────
+
+# Enable detailed CloudWatch monitoring (additional cost)
+enable_detailed_monitoring = false
+
+# Optional: Email for CloudWatch alarms
+# alarm_email = "alerts@example.com"
+
+# ── Security Configuration ────────────────────────────────────────────────────
+
+# Optional: Allow SSH access from specific CIDR blocks
+# Leave empty to disable SSH access (recommended for production)
+# allowed_ssh_cidr_blocks = ["1.2.3.4/32"]  # Your IP address
+
+# Enable deletion protection for critical resources (recommended for production)
+enable_deletion_protection = false
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Notes:
+# 
+# 1. Database Password: Use AWS Secrets Manager in production instead of 
+#    storing passwords in terraform.tfvars
+#
+# 2. Free Tier: t3.micro and db.t3.micro are free tier eligible for the first
+#    12 months (750 hours/month each)
+#
+# 3. Cost Optimization: For development, keep db_multi_az = false and use
+#    minimal instance types
+#
+# 4. Production: Enable db_multi_az, increase instance sizes, and enable
+#    deletion protection
+#
+# 5. SSH Access: Only enable if absolutely necessary and restrict to your IP
+#
+# 6. Cloudability: Set cost_center and owner tags for proper cost allocation
+# ══════════════════════════════════════════════════════════════════════════════
